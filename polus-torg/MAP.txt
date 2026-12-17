@@ -1,0 +1,1 @@
+Данные tagil.js и streets.js — © OpenStreetMap contributors, ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ . Источник — OpenFreeMap, OpenMapTiles. Выборка Нижнего Тагила, координаты округлены, часть объектов и атрибутов исключена. Производная база распространяется по ODbL 1.0.
