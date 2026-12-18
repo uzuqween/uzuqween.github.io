@@ -1,0 +1,25 @@
+{
+  "name": "Полюс-Торг",
+  "short_name": "Полюс-Торг",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#801939",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

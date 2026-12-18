@@ -1,38 +1,496 @@
 <!doctype html>
 <html lang="ru">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Полюс-Торг — продуктовые магазины Нижнего Тагила</title>
-<meta name="description" content="Свежая выпечка, кулинария и продукты рядом с домом. Найдите адрес и телефон магазина Полюс-Торг в Нижнем Тагиле.">
-<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="cluster.css"><link rel="stylesheet" href="style.css">
-<body id="top">
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol></svg>
-<a class="skip" href="#main">К содержанию</a>
-<header>
-<a class="brand" href="#top"><svg viewBox="0 0 50 54" aria-hidden="true"><path fill="#ed4428" d="M3 19Q3 14 9 14H41Q47 14 47 19L44 43Q43 51 35 51H15Q7 51 6 43Z"/><path fill="currentColor" d="M24 13Q12 13 10 3Q23 2 24 13M26 13Q27 0 42 1Q39 13 26 13"/><path d="M15 25a10 10 0 0 0 20 0" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>Полюс-Торг</a>
-<nav><a href="#range">Ассортимент</a><a href="#stores">Магазины</a><a href="#about">О сети</a></nav>
-<a class="city" href="#stores"><svg><use href="#pin"/></svg>Нижний Тагил</a>
-</header>
-<main id="main">
-<div class="hero">
-<h1>Продукты<br><span>у дома<svg viewBox="0 0 260 19" preserveAspectRatio="none" aria-hidden="true"><path fill="#eb4428" d="M2 14Q80 -8 252 7Q267 14 249 14Q110 7 6 19Z"/></svg></span></h1>
-<p>Своя выпечка, готовые блюда и свежие продукты на каждый день.</p>
-<a class="cta" href="#stores"><svg><use href="#pin"/></svg>Найти магазин</a>
-</div>
-<section id="range"><h2>Наш ассортимент</h2><div class="grid"></div></section>
-<div id="shelves"></div><section id="stores"><h2>Магазины в Нижнем Тагиле</h2>
-<label>Поиск по адресу<input type="search" placeholder="Например, Пархоменко" autocomplete="off"></label>
-<p role="status"></p><div class="locator"><div id="map" aria-label="Карта магазинов"></div><div id="list"></div></div><p class="note">Адреса и часы работы по данным Яндекс Карт. В праздники график может меняться. Если прямой телефон не указан, приведён общий номер сети.</p>
-</section>
-<section id="about"><h2>О сети</h2><p>«Полюс-Торг» — сеть продуктовых магазинов Нижнего Тагила. В 2015 году первый магазин открылся на Фрунзе, 32. Сегодня в наших магазинах можно взять горячую выпечку по пути на работу, выбрать готовый обед и купить продукты к ужину.</p></section>
-</main>
-<footer>© Полюс-Торг <a href="#top">Наверх ↑</a></footer>
-<dialog aria-labelledby="title"><button aria-label="Закрыть" autofocus>×</button><div class="shot"></div><article><h2 id="title"></h2><p class="demo">Пример каталога. Товары, цены, состав и пищевая ценность указаны для макета.</p><div id="products"></div><a class="cta" href="#stores">Выбрать магазин</a></article></dialog>
-<script src="leaflet.js"></script><script src="cluster.js"></script><script src="stores.js"></script><!-- Резерв для file:// и недоступного catalog.json -->
-<script type="application/json" id="offline-catalog">{"date": "2026-12-18", "categories": [["Своя выпечка", 0, [["Пирожок с мясом", "90 г", 65, "Пшеничная мука, говядина, вода, лук, яйцо, масло, дрожжи, сахар, соль", 10, 12, 30, 268], ["Булочка с маком", "100 г", 55, "Пшеничная мука, молоко, мак, сахар, масло, яйцо, дрожжи, соль", 8, 11, 49, 327], ["Ватрушка", "110 г", 75, "Мука, творог, молоко, сахар, яйцо, масло, дрожжи, соль", 10, 9, 37, 269], ["Круассан", "75 г", 79, "Пшеничная мука, сливочное масло, молоко, сахар, дрожжи, соль", 8, 21, 45, 401], ["Булочка с корицей", "100 г", 69, "Пшеничная мука, молоко, сахар, масло, яйцо, корица, дрожжи", 7, 12, 51, 340], ["Слойка с вишней", "95 г", 85, "Пшеничная мука, масло, вода, вишня, сахар, крахмал, соль", 5, 15, 44, 331]]], ["Кулинария", 1, [["Котлета куриная", "100 г", 95, "Куриное филе, хлеб, молоко, лук, яйцо, масло, соль", 17, 12, 8, 208], ["Картофельное пюре", "150 г", 60, "Картофель, молоко, сливочное масло, соль", 2, 4, 15, 104], ["Сырники", "150 г", 130, "Творог, мука, яйцо, сахар, растительное масло", 15, 10, 19, 226], ["Блинчики", "150 г", 89, "Молоко, пшеничная мука, яйца, масло, сахар, соль", 6, 8, 25, 196], ["Гречка с говядиной", "250 г", 189, "Гречневая крупа, говядина, морковь, лук, масло, зелень, соль", 9, 7, 17, 167], ["Пельмени со сметаной", "220 г", 175, "Мука, говядина, свинина, вода, сметана, лук, яйцо, укроп, соль", 11, 12, 23, 244]]], ["Молочные продукты и другое", 3, [["Молоко 3,2%", "1 л", 95, "Нормализованное коровье молоко", 3, 3.2, 4.7, 60], ["Творог 5%", "180 г", 110, "Нормализованное молоко, закваска", 17, 5, 1.8, 120], ["Сметана 15%", "200 г", 90, "Сливки, закваска", 2.6, 15, 3.6, 160], ["Сыр гауда", "200 г", 215, "Молоко, соль, закваска, молокосвёртывающий фермент", 25, 27, 2, 351], ["Масло сливочное 82,5%", "180 г", 199, "Пастеризованные сливки", 0.5, 82.5, 0.8, 748], ["Кефир 2,5%", "900 г", 85, "Нормализованное молоко, закваска на кефирных грибках", 3, 2.5, 4, 51]]]]}</script>
-<script src="config.js"></script><script src="catalog.js"></script><script src="tagil.js"></script><script src="streets.js"></script><script src="base.js"></script><script src="site.js"></script>
-</body></html>
-
-
-
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="assets/32.png" /><link
+    rel="apple-touch-icon"
+    href="assets/180.png"
+  /><link rel="manifest" href="manifest.webmanifest" /><meta
+    name="theme-color"
+    content="#801939"
+  />
+  <title>Полюс-Торг — продуктовые магазины Нижнего Тагила</title>
+  <meta
+    name="description"
+    content="Своя выпечка, готовые блюда и продукты рядом с домом. Смотрите цены, выбирайте товары и находите ближайший магазин на карте."
+  />
+  <link rel="canonical" href="https://uzuqween.github.io/polus-torg/" />
+  <meta property="og:type" content="website" />
+  <meta
+    property="og:title"
+    content="Полюс-Торг — продуктовые магазины Нижнего Тагила"
+  />
+  <meta
+    property="og:description"
+    content="Своя выпечка, готовые блюда и продукты рядом с домом. Смотрите цены, выбирайте товары и находите ближайший магазин на карте."
+  />
+  <meta property="og:url" content="https://uzuqween.github.io/polus-torg/" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta
+    property="og:image"
+    content="https://uzuqween.github.io/polus-torg/assets/share.png"
+  />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="Полюс-Торг — продуктовые магазины Нижнего Тагила"
+  />
+  <meta
+    name="twitter:description"
+    content="Своя выпечка, готовые блюда и продукты рядом с домом. Смотрите цены, выбирайте товары и находите ближайший магазин на карте."
+  />
+  <meta
+    name="twitter:image"
+    content="https://uzuqween.github.io/polus-torg/assets/share.png"
+  />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "GroceryStore",
+      "name": "Полюс-Торг",
+      "url": "https://uzuqween.github.io/polus-torg/",
+      "image": "https://uzuqween.github.io/polus-torg/assets/share.png",
+      "logo": "https://uzuqween.github.io/polus-torg/assets/logo.svg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Нижний Тагил",
+        "addressCountry": "RU"
+      }
+    }
+  </script>
+  <link
+    rel="preload"
+    as="image"
+    media="(max-width:759px)"
+    href="assets/hero640.webp"
+    fetchpriority="high"
+  /><link
+    rel="preload"
+    as="image"
+    media="(min-width:760px)"
+    href="assets/hero1440.webp"
+    fetchpriority="high"
+  /><link rel="stylesheet" href="leaflet.css" /><link
+    rel="stylesheet"
+    href="cluster.css"
+  /><link rel="stylesheet" href="style.css" />
+  <body id="top">
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.7" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+      <a class="brand" href="#top"
+        ><img width="132" height="55" src="assets/logo.svg" alt="Полюс-Торг"
+      /></a>
+      <nav>
+        <a href="#range">Каталог</a><a href="#stores">Магазины</a
+        ><a href="#about">О сети</a>
+      </nav>
+      <a class="city" href="#stores"
+        ><svg><use href="#pin" /></svg>Нижний Тагил</a
+      >
+      <button id="bag" class="cta" aria-label="Корзина">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M3 9H21L19 20H5ZM7 9L10 3M17 9L14 3M10 13V16M14 13V16"
+          /></svg
+        ><span>Корзина</span>
+      </button>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <h1>Свежие продукты<br />рядом с домом</h1>
+        <p>
+          Пирожки из нашей печи, готовые обеды<br />
+          и всё к ужину в Нижнем Тагиле.
+        </p>
+        <div class="actions">
+          <a class="cta" href="#range"
+            >Смотреть каталог <svg><use href="#arrow" /></svg></a
+          ><a id="nearest" href="#stores"
+            ><svg><use href="#pin" /></svg>Ближайший магазин</a
+          >
+        </div>
+      </div>
+      <div class="facts">
+        <a href="#stores"
+          ><svg viewBox="0 0 24 24">
+            <path
+              d="M4 10v11h16V10M2 8l2-5h16l2 5q0 5-5 2-3 3-5 0-3 3-5 0-5 3-5-2M9 21v-6h6v6"
+            /></svg
+          ><span id="count"></span
+        ></a>
+        <span
+          ><svg viewBox="0 0 24 24">
+            <path
+              d="M5 18Q0 16 3 10L7 6Q12 2 17 6L21 10Q24 16 19 18L15 14H9ZM7 6L9 14M17 6L15 14M3 10L8 16M21 10L16 16"
+            /></svg
+          >Своя выпечка</span
+        >
+        <span
+          ><svg viewBox="0 0 24 24">
+            <path d="M2 19H22M3 16a9 9 0 0 1 18 0ZM12 7V4M10 4H14" /></svg
+          >Готовая еда</span
+        >
+      </div>
+      <section hidden id="promo">
+        <div class="line">
+          <h2>Акции</h2>
+          <button aria-label="Назад">←</button
+          ><button aria-label="Вперёд">→</button>
+        </div>
+        <div id="rail"></div>
+      </section>
+      <section id="range">
+        <div class="tools">
+          <h2>Каталог</h2>
+          <input
+            id="query"
+            type="search"
+            aria-label="Поиск по названию"
+            placeholder="Найти продукт"
+          /><select id="sort" aria-label="Сортировка">
+            <option value="0">По умолчанию</option>
+            <option value="1">Сначала дешевле</option>
+            <option value="-1">Сначала дороже</option>
+          </select>
+        </div>
+        <div id="chips"></div>
+        <p id="notice" class="note" role="status"></p>
+        <div id="grid" aria-busy="true"><i></i><i></i><i></i><i></i></div>
+      </section>
+      <section id="stores">
+        <h2>Магазины в Нижнем Тагиле</h2>
+        <label
+          >Поиск по адресу<input
+            id="address"
+            type="search"
+            placeholder="Например, Пархоменко"
+            autocomplete="off"
+        /></label>
+        <p id="matches" role="status"></p>
+        <div class="locator">
+          <div id="map" role="region" aria-label="Карта магазинов"></div>
+          <div id="list"></div>
+        </div>
+        <p class="note">
+          Адреса и часы работы по данным Яндекс Карт. В праздники график может
+          меняться. Если прямой телефон не указан, приведён общий номер сети.
+        </p>
+      </section>
+      <section hidden id="reviews">
+        <h2>Отзывы</h2>
+        <div></div>
+        <a href="#reviews" class="cta" target="_blank" rel="noopener"
+          >Оставить отзыв</a
+        >
+      </section>
+      <section id="about">
+        <h2>О сети</h2>
+        <p>
+          «Полюс-Торг» — сеть продуктовых магазинов Нижнего Тагила. В 2015 году
+          первый магазин открылся на Фрунзе, 32. Сегодня в наших магазинах можно
+          взять горячую выпечку по пути на работу, выбрать готовый обед и купить
+          продукты к ужину.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#top"
+        ><img width="132" height="55" src="assets/logo.svg" alt="Полюс-Торг"
+      /></a>
+      <a href="#top">Наверх ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button aria-label="Закрыть" autofocus>×</button>
+      <div class="shot"></div>
+      <article>
+        <h2 id="title"></h2>
+        <div id="products"></div>
+        <a class="cta" href="#stores">Выбрать магазин</a>
+      </article>
+    </dialog>
+    <script src="stores.js"></script>
+    <!-- Резерв для file:// и недоступного catalog.json -->
+    <script type="application/json" id="offline-catalog">
+      {
+        "date": "2026-12-18",
+        "categories": [
+          [
+            "Своя выпечка",
+            0,
+            [
+              [
+                "Пирожок с мясом",
+                "90 г",
+                65,
+                "Пшеничная мука, говядина, вода, лук, яйцо, масло, дрожжи, сахар, соль",
+                10,
+                12,
+                30,
+                268
+              ],
+              [
+                "Булочка с маком",
+                "100 г",
+                55,
+                "Пшеничная мука, молоко, мак, сахар, масло, яйцо, дрожжи, соль",
+                8,
+                11,
+                49,
+                327
+              ],
+              [
+                "Ватрушка",
+                "110 г",
+                75,
+                "Мука, творог, молоко, сахар, яйцо, масло, дрожжи, соль",
+                10,
+                9,
+                37,
+                269
+              ],
+              [
+                "Круассан",
+                "75 г",
+                79,
+                "Пшеничная мука, сливочное масло, молоко, сахар, дрожжи, соль",
+                8,
+                21,
+                45,
+                401
+              ],
+              [
+                "Булочка с корицей",
+                "100 г",
+                69,
+                "Пшеничная мука, молоко, сахар, масло, яйцо, корица, дрожжи",
+                7,
+                12,
+                51,
+                340
+              ],
+              [
+                "Слойка с вишней",
+                "95 г",
+                85,
+                "Пшеничная мука, масло, вода, вишня, сахар, крахмал, соль",
+                5,
+                15,
+                44,
+                331
+              ]
+            ]
+          ],
+          [
+            "Кулинария",
+            1,
+            [
+              [
+                "Котлета куриная",
+                "100 г",
+                95,
+                "Куриное филе, хлеб, молоко, лук, яйцо, масло, соль",
+                17,
+                12,
+                8,
+                208
+              ],
+              [
+                "Картофельное пюре",
+                "150 г",
+                60,
+                "Картофель, молоко, сливочное масло, соль",
+                2,
+                4,
+                15,
+                104
+              ],
+              [
+                "Сырники",
+                "150 г",
+                130,
+                "Творог, мука, яйцо, сахар, растительное масло",
+                15,
+                10,
+                19,
+                226
+              ],
+              [
+                "Блинчики",
+                "150 г",
+                89,
+                "Молоко, пшеничная мука, яйца, масло, сахар, соль",
+                6,
+                8,
+                25,
+                196
+              ],
+              [
+                "Гречка с говядиной",
+                "250 г",
+                189,
+                "Гречневая крупа, говядина, морковь, лук, масло, зелень, соль",
+                9,
+                7,
+                17,
+                167
+              ],
+              [
+                "Пельмени со сметаной",
+                "220 г",
+                175,
+                "Мука, говядина, свинина, вода, сметана, лук, яйцо, укроп, соль",
+                11,
+                12,
+                23,
+                244
+              ]
+            ]
+          ],
+          [
+            "Молочные продукты и другое",
+            3,
+            [
+              [
+                "Молоко 3,2%",
+                "1 л",
+                95,
+                "Нормализованное коровье молоко",
+                3,
+                3.2,
+                4.7,
+                60
+              ],
+              [
+                "Творог 5%",
+                "180 г",
+                110,
+                "Нормализованное молоко, закваска",
+                17,
+                5,
+                1.8,
+                120
+              ],
+              [
+                "Сметана 15%",
+                "200 г",
+                90,
+                "Сливки, закваска",
+                2.6,
+                15,
+                3.6,
+                160
+              ],
+              [
+                "Сыр гауда",
+                "200 г",
+                215,
+                "Молоко, соль, закваска, молокосвёртывающий фермент",
+                25,
+                27,
+                2,
+                351
+              ],
+              [
+                "Масло сливочное 82,5%",
+                "180 г",
+                199,
+                "Пастеризованные сливки",
+                0.5,
+                82.5,
+                0.8,
+                748
+              ],
+              [
+                "Кефир 2,5%",
+                "900 г",
+                85,
+                "Нормализованное молоко, закваска на кефирных грибках",
+                3,
+                2.5,
+                4,
+                51
+              ]
+            ]
+          ]
+        ]
+      }
+    </script>
+    <script src="config.js"></script>
+    <script src="catalog.js"></script>
+    <script defer src="site.js"></script>
+    <button hidden class="cta" id="bar"></button>
+    <dialog id="cart" aria-labelledby="cartTitle">
+      <button aria-label="Закрыть корзину">×</button>
+      <h2 id="cartTitle">Корзина</h2>
+      <div id="lines"></div>
+      <p id="total" aria-live="polite"></p>
+      <form id="order" hidden>
+        <label
+          >Имя<input
+            name="customer"
+            required
+            autocomplete="name"
+            pattern=".*\S.*"
+        /></label>
+        <label
+          >Телефон<input
+            type="tel"
+            name="phone"
+            required
+            autocomplete="tel"
+            pattern="(?=(?:\D*\d){10,15}\D*$)[0-9+ \(\)\-]+"
+            title="Введите от 10 до 15 цифр"
+        /></label>
+        <label
+          >Как получить<select name="method">
+            <option>Самовывоз</option>
+            <option>Доставка</option>
+          </select></label
+        >
+        <label
+          >Магазин<select name="store" required>
+            <option value="">Выберите адрес</option>
+          </select></label
+        >
+        <label hidden
+          >Адрес доставки<input
+            name="destination"
+            autocomplete="street-address"
+            required
+            disabled
+            pattern=".*\S.*"
+        /></label>
+        <label
+          >Желаемое время<input
+            name="when"
+            placeholder="Например, сегодня к 18:00"
+        /></label>
+        <label>Комментарий<textarea name="comment"></textarea></label>
+        <button class="cta">Отправить заказ</button>
+        <p class="note">
+          Подтвердите отправку в мессенджере или скопируйте текст. Наличие и
+          условия доставки уточните в магазине.
+        </p>
+        <div id="draft" hidden>
+          <label>Текст заказа<textarea readonly rows="6"></textarea></label>
+          <div class="line">
+            <button type="button" id="copy">Скопировать</button
+            ><a href="#order" id="call">Позвонить</a>
+          </div>
+          <p role="status"></p>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
