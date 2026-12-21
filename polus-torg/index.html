@@ -431,66 +431,128 @@
     <script defer src="site.js"></script>
     <button hidden class="cta" id="bar"></button>
     <dialog id="cart" aria-labelledby="cartTitle">
-      <button aria-label="Закрыть корзину">×</button>
-      <h2 id="cartTitle">Корзина</h2>
-      <div id="lines"></div>
-      <p id="total" aria-live="polite"></p>
-      <form id="order" hidden>
-        <label
-          >Имя<input
-            name="customer"
-            required
-            autocomplete="name"
-            pattern=".*\S.*"
-        /></label>
-        <label
-          >Телефон<input
-            type="tel"
-            name="phone"
-            required
-            autocomplete="tel"
-            pattern="(?=(?:\D*\d){10,15}\D*$)[0-9+ \(\)\-]+"
-            title="Введите от 10 до 15 цифр"
-        /></label>
-        <label
-          >Как получить<select name="method">
-            <option>Самовывоз</option>
-            <option>Доставка</option>
-          </select></label
-        >
-        <label
-          >Магазин<select name="store" required>
-            <option value="">Выберите адрес</option>
-          </select></label
-        >
-        <label hidden
-          >Адрес доставки<input
-            name="destination"
-            autocomplete="street-address"
-            required
-            disabled
-            pattern=".*\S.*"
-        /></label>
-        <label
-          >Желаемое время<input
-            name="when"
-            placeholder="Например, сегодня к 18:00"
-        /></label>
-        <label>Комментарий<textarea name="comment"></textarea></label>
-        <button class="cta">Отправить заказ</button>
-        <p class="note">
-          Подтвердите отправку в мессенджере или скопируйте текст. Наличие и
-          условия доставки уточните в магазине.
-        </p>
-        <div id="draft" hidden>
-          <label>Текст заказа<textarea readonly rows="6"></textarea></label>
-          <div class="line">
-            <button type="button" id="copy">Скопировать</button
-            ><a href="#order" id="call">Позвонить</a>
+      <div class="cart-head">
+        <span class="progress" aria-hidden="true"></span>
+        <button id="back" hidden aria-label="Вернуться в корзину">
+          <svg><use href="#arrow" /></svg>
+        </button>
+        <h2 id="cartTitle" tabindex="-1">Корзина</h2>
+        <small id="phase">Шаг 1 из 2</small>
+        <button id="closeCart" aria-label="Закрыть корзину">×</button>
+      </div>
+      <div id="cartBody">
+        <div id="basketPage" class="cart-page">
+          <div id="lines"></div>
+          <div id="emptyCart">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 9H21L19 20H5ZM7 9L10 3M17 9L14 3M10 13V16M14 13V16" />
+            </svg>
+            <h3>Корзина пока пуста</h3>
+            <p>Выберите продукты в каталоге.</p>
           </div>
-          <p role="status"></p>
+          <a href="#range" id="moreGoods">+ Добавить товары</a>
+          <aside hidden id="extras">
+            <h3>Ещё из каталога</h3>
+            <div></div>
+          </aside>
         </div>
-      </form>
+        <div id="deliveryPage" class="cart-page" inert>
+          <form id="order">
+            <fieldset>
+              <legend>Как получить заказ?</legend>
+              <div class="modes">
+                <label
+                  ><input
+                    type="radio"
+                    name="method"
+                    value="Самовывоз"
+                    checked
+                  /><span
+                    ><svg><use href="#pin" /></svg>Самовывоз</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="method" value="Доставка" /><span
+                    ><svg viewBox="0 0 24 24">
+                      <path d="M3 11 12 3 21 11V21H15V14H9V21H3Z" /></svg
+                    >Доставка</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <label
+              >Магазин<select name="store" required>
+                <option value="">Выберите адрес</option></select
+              ><small id="schedule"></small
+            ></label>
+            <label hidden
+              >Адрес доставки<input
+                name="destination"
+                autocomplete="street-address"
+                placeholder="Улица, дом, квартира"
+                required
+                disabled
+                pattern=".*\S.*"
+              /><small
+                >Стоимость и время доставки уточните у магазина.</small
+              ></label
+            >
+            <div class="contacts">
+              <label
+                >Имя<input
+                  name="customer"
+                  required
+                  autocomplete="name"
+                  placeholder="Как к вам обращаться?"
+                  pattern=".*\S.*"
+              /></label>
+              <label
+                >Телефон<input
+                  type="tel"
+                  name="phone"
+                  required
+                  autocomplete="tel"
+                  placeholder="+7 (___) ___-__-__"
+                  pattern="(?=(?:\D*\d){10,15}\D*$)[0-9+ \(\)\-]+"
+                  title="Введите от 10 до 15 цифр"
+              /></label>
+            </div>
+            <label
+              >Желаемое время · необязательно<input
+                name="when"
+                placeholder="Например, сегодня к 18:00"
+            /></label>
+            <details>
+              <summary>Добавить комментарий</summary>
+              <textarea
+                name="comment"
+                aria-label="Комментарий к заказу"
+                placeholder="Что учесть при сборке?"
+                rows="2"
+              ></textarea>
+            </details>
+          </form>
+          <div id="draft" hidden>
+            <label>Текст заказа<textarea readonly rows="8"></textarea></label>
+            <p role="status"></p>
+            <div class="line">
+              <button type="button" id="copy">Скопировать</button
+              ><a href="#order" id="call">Позвонить</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="cartFoot">
+        <div class="line" aria-live="polite">
+          <small id="pieces"></small><strong id="total"></strong>
+        </div>
+        <button class="cta" id="next">
+          Оформить заказ <svg><use href="#arrow" /></svg>
+        </button>
+        <button class="cta" id="send" hidden form="order">
+          Отправить заказ
+        </button>
+      </div>
     </dialog>
   </body>
 </html>

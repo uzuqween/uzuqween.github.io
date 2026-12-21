@@ -431,19 +431,146 @@ get('#nearest').onclick = () => {
 const cart = get('#cart'),
   order = get('#order'),
   fields = order.elements
+const bodyCart = get('#deliveryPage')
+const hasMessenger = Boolean(ORDER_TELEGRAM || ORDER_WHATSAPP)
+if (!hasMessenger) get('#send').textContent = 'Подготовить заказ'
 for (const store of stores)
   fields.store.add(new Option(store.address, store.address))
+
+function showCheckout(checkout) {
+  cart.classList.toggle('checkout', checkout)
+  get('#basketPage').inert = checkout
+  bodyCart.inert = !checkout
+  get('#next').hidden = checkout
+  get('#back').hidden = get('#send').hidden = !checkout
+  get('#draft').hidden = true
+  get('#phase').textContent = checkout ? 'Шаг 2 из 2' : 'Шаг 1 из 2'
+  get('#cartTitle').textContent = checkout ? 'Оформление' : 'Корзина'
+  if (checkout) bodyCart.scrollTop = 0
+  if (cart.open) get('#cartTitle').focus({ preventScroll: true })
+}
 get('#bag').onclick = get('#bar').onclick = () => {
+  showCheckout(false)
   cart.showModal()
-  cart.scrollTop = 0
+  get('#basketPage').scrollTop = 0
 }
-get('#cart button').onclick = () => cart.close()
-fields.method.onchange = () => {
-  for (const field of [fields.store, fields.destination]) {
-    field.parentElement.hidden = field.disabled = !field.disabled
+get('#closeCart').onclick = get('#moreGoods').onclick = () => cart.close()
+get('#next').onclick = () => showCheckout(true)
+get('#back').onclick = () => showCheckout(false)
+
+// A downward pull can start on the handle or at the top of a scrollable page.
+// Keep native scrolling and text editing until direction is clear.
+const sheetScreen = matchMedia('(max-width: 520px), (pointer: coarse)')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+let pull = null
+function endPull(cancelled) {
+  if (!pull) return
+  const { distance, velocity, lastTime } = pull
+  pull = null
+  const flick =
+    performance.now() - lastTime < 100 && velocity > 0.55 && distance > 36
+  const dismiss =
+    !cancelled && (distance > Math.min(140, cart.offsetHeight * 0.25) || flick)
+  cart.classList.remove('pulling')
+  cart.style.removeProperty('transform')
+  if (dismiss) cart.close()
+}
+cart.addEventListener(
+  'touchstart',
+  (e) => {
+    if (e.touches.length !== 1) return endPull(true)
+    if (
+      !sheetScreen.matches ||
+      !cart.open ||
+      e.target.closest('input, textarea, select, label, summary')
+    )
+      return
+    const page = e.target.closest('.cart-page')
+    if (!e.target.closest('.cart-head') && (!page || page.scrollTop > 0)) return
+    const { clientX: x, clientY: y } = e.touches[0]
+    pull = { x, y, page, distance: 0, velocity: 0, lastTime: performance.now() }
+  },
+  { passive: true },
+)
+cart.addEventListener(
+  'touchmove',
+  (e) => {
+    if (!pull) return
+    const { clientX, clientY } = e.touches[0]
+    const dy = clientY - pull.y,
+      dx = Math.abs(clientX - pull.x)
+    if (!cart.classList.contains('pulling')) {
+      if (Math.max(dx, Math.abs(dy)) < 6) return
+      if (dy <= dx || pull.page?.scrollTop > 0 || !e.cancelable)
+        return endPull(true)
+      cart.classList.add('pulling')
+    }
+    if (e.cancelable) e.preventDefault()
+    const now = performance.now()
+    const distance = Math.max(0, dy)
+    pull.velocity =
+      (distance - pull.distance) / Math.max(1, now - pull.lastTime)
+    pull.distance = distance
+    pull.lastTime = now
+    if (!reducedMotion.matches)
+      cart.style.transform = 'translateY(' + distance + 'px)'
+  },
+  { passive: false },
+)
+cart.addEventListener('touchend', () => endPull(false))
+cart.addEventListener('touchcancel', () => endPull(true))
+cart.addEventListener('close', () => endPull(true))
+fields.store.onchange = () => {
+  get('#schedule').textContent =
+    stores.find((s) => s.address === fields.store.value)?.hours || ''
+}
+order.onchange = (e) => {
+  if (e.target.name !== 'method') return
+  const delivery = fields.method.value === 'Доставка'
+  fields.store.parentElement.hidden = fields.store.disabled = delivery
+  fields.destination.parentElement.hidden = fields.destination.disabled =
+    !delivery
+}
+order.oninput = () => {
+  get('#draft').hidden = true
+  get('#send').hidden = false
+}
+// Show one available item from each category, using current catalog prices.
+function updateExtras() {
+  const extras = get('#extras')
+  const rail = extras.querySelector('div')
+  rail.replaceChildren()
+  const seen = new Set()
+  if (basket.size && basket.size < 3) {
+    for (const p of items.values()) {
+      const [name, size, price] = p.data
+      if (basket.has(p.key) || price == null || seen.has(p.category)) continue
+      seen.add(p.category)
+      const button = make('button')
+      button.type = 'button'
+      const label = make('span'),
+        detail = make('small'),
+        plus = make('b')
+      label.textContent = name
+      detail.textContent = [size, formatPrice(price)]
+        .filter(Boolean)
+        .join(' · ')
+      plus.textContent = '+'
+      label.append(detail)
+      button.ariaLabel = 'Добавить ' + name + ', ' + detail.textContent
+      button.append(picture(p.data), label, plus)
+      button.onclick = () => {
+        change(p, 1)
+        get('#lines')
+          .lastElementChild.querySelector('button:last-child')
+          .focus({ preventScroll: true })
+      }
+      rail.append(button)
+      if (seen.size === 4) break
+    }
   }
+  extras.hidden = !rail.childElementCount
 }
-order.oninput = () => (get('#draft').hidden = true)
 function renderBag() {
   const lines = get('#lines')
   const active = document.activeElement
@@ -456,13 +583,17 @@ function renderBag() {
       [name, size, price] = p.data
     const row = make('div'),
       label = make('span')
-    row.className = 'line'
+    row.className = 'cart-row'
     sum += Math.round(price * 100) * count
-    label.textContent =
-      [name, size].filter(Boolean).join(', ') +
-      ' · ' +
-      formatPrice(price * count)
-    row.append(label, step(p))
+    const unit = make('small'),
+      subtotal = make('strong')
+    label.textContent = name
+    unit.textContent = [size, formatPrice(price) + ' за шт.']
+      .filter(Boolean)
+      .join(' · ')
+    label.append(unit)
+    subtotal.textContent = formatPrice((Math.round(price * 100) * count) / 100)
+    row.append(picture(p.data), label, step(p), subtotal)
     lines.append(row)
   }
   sync()
@@ -473,11 +604,29 @@ function renderBag() {
           btn.parentElement.item === ref &&
           btn.textContent === sign &&
           !btn.hidden,
-      ) || get('#cart button')
+      ) || get('#closeCart')
     ).focus()
   get('#draft').hidden = true
   const empty = !basket.size
-  get('#bar').hidden = order.hidden = empty
+  get('#bar').hidden = get('#cartFoot').hidden = empty
+  get('#emptyCart').hidden = !empty
+  cart.classList.toggle('empty', empty)
+  get('#phase').hidden = empty
+  updateExtras()
+  get('#moreGoods').textContent = empty
+    ? 'Перейти в каталог'
+    : '+ Добавить товары'
+  const n = [...basket.values()].reduce((a, b) => a + b, 0)
+  get('#pieces').textContent =
+    n +
+    ' товар' +
+    (n % 100 >= 11 && n % 100 <= 14
+      ? 'ов'
+      : n % 10 === 1
+        ? ''
+        : [2, 3, 4].includes(n % 10)
+          ? 'а'
+          : 'ов')
   const total = formatPrice(sum / 100)
   get('#bag span').textContent = empty ? 'Корзина' : total
   get('#bar').textContent = 'Корзина · ' + total
@@ -509,14 +658,18 @@ order.onsubmit = (e) => {
     .filter(Boolean)
     .join('\n')
   get('#draft').hidden = false
+  get('#send').hidden = !hasMessenger
   get('#draft textarea').value = text
-  get('#draft p').textContent = 'Скопируйте текст или позвоните в магазин.'
+  get('#draft p').textContent = hasMessenger
+    ? 'Подтвердите отправку в мессенджере.'
+    : 'Заказ ещё не отправлен. Скопируйте текст или позвоните в магазин.'
   const number =
     ORDER_PHONE ||
     stores.find((s) => s.address === f.store)?.phones[0] ||
     common
   get('#call').href = 'tel:' + number
-  get('#draft').scrollIntoView({ block: 'nearest' })
+  bodyCart.scrollTop = bodyCart.scrollHeight
+  get('#copy').focus({ preventScroll: true })
   const url = ORDER_TELEGRAM
     ? 'https://t.me/' + ORDER_TELEGRAM
     : ORDER_WHATSAPP
