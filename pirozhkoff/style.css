@@ -1,5 +1,5 @@
-@font-face{font-family:Ruslan;src:url(RuslanDisplay-Regular.ttf) format("truetype");font-display:swap}
-@font-face{font-family:B;src:url(font.ttf);font-display:swap}
+@font-face{font-family:Ruslan;src:url(RuslanDisplay-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:B;src:url(font.woff2);font-display:swap}
 :root{--ink:#172b46;--paper:#fff9e9;--berry:#8d1934;--gold:#ffce70;--line:#cfc5ac}
 *{box-sizing:border-box}
 body,dialog{margin:auto;background:var(--paper);color:var(--ink);font:16px/1.5 B,Arial,sans-serif}
@@ -40,11 +40,11 @@ strong{font-size:19px;min-width:80px}
 .qty{gap:12px;min-width:155px;justify-content:end}
 .qty button{padding:10px 15px;min-width:44px;background:var(--ink)}
 .qty button:hover{background:var(--berry)}
-aside{background:linear-gradient(90deg,#20120df5,#291308aa 44%,transparent 90%),url(croissants.webp) center 23%/cover;padding:6cqw 7cqw}
+aside{background:linear-gradient(90deg,#20120df5,#291308aa 44%,transparent 90%),var(--rolls,none) center 23%/cover;padding:6cqw 7cqw}
 aside p{margin:24px 0;font-size:18px}
 aside a+a,footer a{display:inline-block;margin:12px}
 footer{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--paper)}
-footer:before{content:'';background:url(facade.webp) center 60%/cover;min-height:32cqw}
+footer:before{content:'';background:var(--front,none) center 60%/cover;min-height:32cqw}
 footer div{padding:6cqw 5cqw}
 footer button{background:var(--gold);color:var(--ink)}
 footer button:hover{background:white}
@@ -63,7 +63,7 @@ h1{font-size:14cqw;margin:22px 0 14px}section p{max-width:260px}
 article{padding:38px 5cqw 52px}article,footer{scroll-margin-top:115px}
 #filters{gap:0 16px}#filters button{font-size:14px;padding:9px 0}
 .row{display:grid;grid-template-columns:1fr auto;gap:10px}.title{grid-column:1/-1}.stock{width:auto;font-size:14px}.qty{min-width:0;grid-column:2;grid-row:2/4}strong{font-size:17px}
-aside{background-image:linear-gradient(90deg,#231008e8,#23100883),url(croissants.webp)}aside br{display:none}aside h2 br{display:block}
+aside{background-image:linear-gradient(90deg,#231008e8,#23100883),var(--rolls,none)}aside br{display:none}aside h2 br{display:block}
 footer div{padding:36px 5cqw}dialog{padding:20px}dialog h2{font-size:28px}dialog .btn{margin-top:8px}
 }
 section{background-position:center 25%}
@@ -77,3 +77,4 @@ body{container-type:inline-size}
 @container (max-width:400px){.brand{font-size:5.2cqw}}
 
 .photo-note{margin-top:24px;color:#ffdfa1;font-size:14px}
+

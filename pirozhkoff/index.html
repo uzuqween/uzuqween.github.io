@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ПирожкоФФ — пекарня на Вагонке</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ПирожкоФФ — пекарня на Вагонке</title>
 <meta name="description" content="Пирожки, слойки, большие пироги и торты на заказ. Меню пекарни на Вагонке, самовывоз с пр. Вагоностроителей, 2А, Нижний Тагил.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -11,12 +11,33 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ПирожкоФФ — пекарня на Вагонке. Слойки с ягодами">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="berries-mobile.webp" media="(max-width:730px)" as="image" fetchpriority="high">
+<link rel="preload" href="berries.webp" media="(min-width:731px)" as="image" fetchpriority="high">
+<link rel="preload" href="RuslanDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shop.css">
 <header><a class="brand" href="#"><svg width="48" height="44" viewBox="0 0 52 46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 34C4 10 46 10 47 34Q47 41 26 41T5 34Z" fill="#ffbf5d"/><path d="M16 20l5 8m5-11 5 8m6-5 4 6M22 11q3-3 0-5m9 5q3-3 0-8"/></svg>ПирожкоФФ</a><nav><a href="#menu">Меню</a><a href="#find">Как нас найти</a></nav><a class="phone" href="tel:+79826976030">+7 982 697-60-30</a><button onclick="cart.showModal()">Корзина  <span id="count">0</span></button></header>
 <main><section><div id="hours"></div><h1>ПирожкоФФ</h1><p>Пекарня на Вагонке · пр. Вагоностроителей, 2А</p><a class="btn" href="#menu">Смотреть меню ↓</a>
 <div class="rating"><div><b>★ 5,0</b> Яндекс Карты<small>228 оценок</small></div><div><b>★ 4,9</b> 2ГИС<small>174 оценки</small></div></div></section>
+<div class="wrap" id="oven" hidden>
+<h2><span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>Сегодня из печи</h2>
+<p id="sample"></p><div id="rail"></div></div>
 <article id="menu"><h2>Меню пекарни</h2><p id="notice" role="status"></p><div id="filters"></div><div id="list"></div></article>
 <aside><h2>Заказ к нужному<br>времени</h2><p>Выберите большой пирог или торт и укажите в корзине, когда его заберёте.</p><a class="btn" href="#menu" onclick="chooseGroup('Большие пироги')">Выбрать пирог</a> <a href="#menu" onclick="chooseGroup('Торты под заказ')">Выбрать торт</a></aside>
-<footer id="find"><div><h2>Как нас найти</h2><p>Нижний Тагил, Вагонка · пр. Вагоностроителей, 2А<br>Остановка «Проспект Вагоностроителей»</p><p>Пн–сб 7:00–21:00 · Вс 7:00–19:00</p><button onclick="openMax()">MAX · 8 982 697-60-30</button> <a href="https://vk.ru/public214910784">Группа ВК ↗</a><p class="photo-note">Фото примерные.</p></div></footer></main>
+<div id="reviews" class="wrap" hidden><h2>Отзывы гостей</h2><div id="quotes"></div></div>
+<div class="wrap faq"><h2>Вопросы о заказе</h2>
+<details><summary>За сколько заказывать большой пирог или торт?</summary><p>Напишите в MAX, на какую дату нужен заказ, и согласуйте срок с пекарней.</p><small>[уточнить у владельца]</small></details>
+<details><summary>Как оплатить заказ?</summary><p>Уточните способ оплаты и нужна ли предоплата при подтверждении заказа в MAX.</p><small>[уточнить у владельца]</small></details>
+<details><summary>Как забрать заказ?</summary><p>Согласуйте время самовывоза и приходите в пекарню на пр. Вагоностроителей, 2А.</p><small>[уточнить у владельца]</small></details>
+</div>
+<footer id="find"><div><h2>Как нас найти</h2><p>Нижний Тагил, Вагонка · пр. Вагоностроителей, 2А<br>Остановка «Проспект Вагоностроителей»</p><p>Пн–сб 7:00–21:00 · Вс 7:00–19:00</p><button onclick="openMax()">MAX · 8 982 697-60-30</button> <a href="tel:+79826976030">Позвонить</a>
+<div class="routes"><a href="https://yandex.ru/maps/?rtext=~57.922082%2C60.095208" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a>
+<a href="https://2gis.ru/ntagil/directions/points/%7C60.095208%2C57.922082" target="_blank" rel="noopener">Маршрут в 2ГИС</a></div><p class="photo-note">Фото примерные.</p></div></footer></main>
+<nav id="dock" aria-label="Быстрые действия">
+<a href="#menu">Меню</a>
+<button onclick="cart.showModal()">Корзина <span id="amount">0</span><small id="cost">0 ₽</small></button>
+<button onclick="openMax()">Написать в MAX</button></nav>
+<dialog id="sheet" aria-labelledby="productName"><div id="grip"><button aria-label="Закрыть" onclick="sheet.close()">×</button></div>
+<h2 id="productName"></h2><div id="info"></div><button id="buy">В корзину</button></dialog>
 <dialog aria-label="Корзина" id="cart"><button style="float:right" aria-label="Закрыть" onclick="cart.close()">×</button><h2>Корзина</h2><div id="items"></div><div id="checkout"><p id="total"></p><label>Когда заберёте и что учесть?<textarea id="note" placeholder="Например, в субботу к 12:00"></textarea></label><p>Дождитесь подтверждения веса, цены и времени в чате.</p><button id="send">Заказать в MAX →</button></div></dialog>
-<dialog aria-label="Связь в MAX" id="contact"><button style="float:right" onclick="contact.close()">×</button><h2>ПирожкоФФ в MAX</h2><p id="hint"></p><strong>8 982 697-60-30</strong><p id="copyStatus" aria-live="polite"></p><textarea id="draft" readonly aria-label="Текст для копирования" style="height:165px"></textarea><p><button onclick="copyDraft()">Скопировать</button> <a class="btn" id="launch" target="_blank" rel="noopener">Открыть MAX ↗</a></p></dialog><script src="config.js"></script><script src="data.js"></script><script src="catalog.js"></script></html>
+<dialog aria-label="Связь в MAX" id="contact"><button style="float:right" aria-label="Закрыть" onclick="contact.close()">×</button><h2>ПирожкоФФ в MAX</h2><p id="hint"></p><strong>8 982 697-60-30</strong><p id="copyStatus" aria-live="polite"></p><textarea id="draft" readonly aria-label="Текст для копирования" style="height:165px"></textarea><p><button onclick="copyDraft()">Скопировать</button> <a class="btn" id="launch" target="_blank" rel="noopener">Открыть MAX ↗</a></p></dialog><script src="config.js"></script><script src="data.js"></script><script src="catalog.js"></script></html>
+
