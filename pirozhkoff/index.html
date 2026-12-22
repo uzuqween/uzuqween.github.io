@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ПирожкоФФ — пекарня на Вагонке</title>
+<meta name="description" content="Пирожки, слойки, большие пироги и торты на заказ. Меню пекарни на Вагонке, самовывоз с пр. Вагоностроителей, 2А, Нижний Тагил.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="ПирожкоФФ — пекарня на Вагонке">
+<meta property="og:description" content="Пирожки, слойки, большие пироги и торты на заказ. Меню пекарни на Вагонке, самовывоз с пр. Вагоностроителей, 2А, Нижний Тагил.">
+<meta property="og:image" content="https://uzuqween.github.io/pirozhkoff/preview.jpg"><meta property="og:url" content="https://uzuqween.github.io/pirozhkoff/">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ПирожкоФФ — пекарня на Вагонке. Слойки с ягодами">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="#"><svg width="48" height="44" viewBox="0 0 52 46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 34C4 10 46 10 47 34Q47 41 26 41T5 34Z" fill="#ffbf5d"/><path d="M16 20l5 8m5-11 5 8m6-5 4 6M22 11q3-3 0-5m9 5q3-3 0-8"/></svg>ПирожкоФФ</a><nav><a href="#menu">Меню</a><a href="#find">Как нас найти</a></nav><a class="phone" href="tel:+79826976030">+7 982 697-60-30</a><button onclick="cart.showModal()">Корзина  <span id="count">0</span></button></header>
+<main><section><div id="hours"></div><h1>ПирожкоФФ</h1><p>Пекарня на Вагонке · пр. Вагоностроителей, 2А</p><a class="btn" href="#menu">Смотреть меню ↓</a>
+<div class="rating"><div><b>★ 5,0</b> Яндекс Карты<small>228 оценок</small></div><div><b>★ 4,9</b> 2ГИС<small>174 оценки</small></div></div></section>
+<article id="menu"><h2>Меню пекарни</h2><p id="notice" role="status"></p><div id="filters"></div><div id="list"></div></article>
+<aside><h2>Заказ к нужному<br>времени</h2><p>Выберите большой пирог или торт и укажите в корзине, когда его заберёте.</p><a class="btn" href="#menu" onclick="chooseGroup('Большие пироги')">Выбрать пирог</a> <a href="#menu" onclick="chooseGroup('Торты под заказ')">Выбрать торт</a></aside>
+<footer id="find"><div><h2>Как нас найти</h2><p>Нижний Тагил, Вагонка · пр. Вагоностроителей, 2А<br>Остановка «Проспект Вагоностроителей»</p><p>Пн–сб 7:00–21:00 · Вс 7:00–19:00</p><button onclick="openMax()">MAX · 8 982 697-60-30</button> <a href="https://vk.ru/public214910784">Группа ВК ↗</a><p class="photo-note">Фото примерные.</p></div></footer></main>
+<dialog aria-label="Корзина" id="cart"><button style="float:right" aria-label="Закрыть" onclick="cart.close()">×</button><h2>Корзина</h2><div id="items"></div><div id="checkout"><p id="total"></p><label>Когда заберёте и что учесть?<textarea id="note" placeholder="Например, в субботу к 12:00"></textarea></label><p>Дождитесь подтверждения веса, цены и времени в чате.</p><button id="send">Заказать в MAX →</button></div></dialog>
+<dialog aria-label="Связь в MAX" id="contact"><button style="float:right" onclick="contact.close()">×</button><h2>ПирожкоФФ в MAX</h2><p id="hint"></p><strong>8 982 697-60-30</strong><p id="copyStatus" aria-live="polite"></p><textarea id="draft" readonly aria-label="Текст для копирования" style="height:165px"></textarea><p><button onclick="copyDraft()">Скопировать</button> <a class="btn" id="launch" target="_blank" rel="noopener">Открыть MAX ↗</a></p></dialog><script src="config.js"></script><script src="data.js"></script><script src="catalog.js"></script></html>
